@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiLife AI - Assistente Inteligente de Sustentabilidade</title>
+    <link rel="stylesheet" href="../ia.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>OptiLife AI</span>
+            </div>
+            <nav class="nav">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#consumo" class="nav-link" data-section="consumo">
+                    <i class="fas fa-bolt"></i> Consumo
+                </a>
+                <a href="#ia" class="nav-link" data-section="ia">
+                    <i class="fas fa-robot"></i> IA Personalizada
+                </a>
+                <a href="#dicas" class="nav-link" data-section="dicas">
+                    <i class="fas fa-lightbulb"></i> Dicas
+                </a>
+                <a href="#relatorios" class="nav-link" data-section="relatorios">
+                    <i class="fas fa-file-alt"></i> Relatórios
+                </a>
+                <a href="#perfil" class="nav-link" data-section="perfil">
+                    <i class="fas fa-user-cog"></i> Perfil
+                </a>
+            </nav>
+            <div class="user-menu">
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count" id="notificationCount">0</span>
+                </div>
+                <div class="user-avatar" id="userAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Dashboard Inteligente</h1>
+                    <p>Bem-vindo de volta, <span id="userName">Usuário</span>! Sua IA personalizada está analisando seus dados.</p>
+                </div>
+
+                <!-- AI Status -->
+                <div class="ai-status-panel">
+                    <div class="ai-status-content">
+                        <div class="ai-avatar">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="ai-info">
+                            <h3>Status da IA</h3>
+                            <p id="aiStatus">Analisando seus padrões de consumo...</p>
+                            <div class="ai-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="aiProgress"></div>
+                                </div>
+                                <span id="aiProgressText">75%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card energy">
+                        <div class="stat-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Energia</h3>
+                            <div class="stat-value" id="energiaAtual">0 kWh</div>
+                            <div class="stat-change" id="energiaVariacao">0%</div>
+                            <div class="ai-insight" id="energiaInsight">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>IA analisando...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card water">
+                        <div class="stat-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Água</h3>
+                            <div class="stat-value" id="aguaAtual">0 L</div>
+                            <div class="stat-change" id="aguaVariacao">0%</div>
+                            <div class="ai-insight" id="aguaInsight">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>IA analisando...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card savings">
+                        <div class="stat-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Economia</h3>
+                            <div class="stat-value" id="economiaTotal">R$ 0</div>
+                            <div class="stat-change positive">+15%</div>
+                            <div class="ai-insight" id="economiaInsight">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>IA analisando...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card co2">
+                        <div class="stat-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>CO2 Evitado</h3>
+                            <div class="stat-value" id="co2Evitado">0 kg</div>
+                            <div class="stat-change positive">-8%</div>
+                            <div class="ai-insight" id="co2Insight">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>IA analisando...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Predictions -->
+                <div class="ai-predictions">
+                    <h3>Previsões da IA</h3>
+                    <div class="predictions-grid">
+                        <div class="prediction-card">
+                            <div class="prediction-header">
+                                <i class="fas fa-chart-line"></i>
+                                <h4>Consumo Previsto</h4>
+                            </div>
+                            <div class="prediction-content">
+                                <div class="prediction-value" id="consumoPrevisto">--</div>
+                                <div class="prediction-period">Próximos 30 dias</div>
+                            </div>
+                        </div>
+                        <div class="prediction-card">
+                            <div class="prediction-header">
+                                <i class="fas fa-target"></i>
+                                <h4>Meta Sugerida</h4>
+                            </div>
+                            <div class="prediction-content">
+                                <div class="prediction-value" id="metaSugerida">--</div>
+                                <div class="prediction-period">Redução recomendada</div>
+                            </div>
+                        </div>
+                        <div class="prediction-card">
+                            <div class="prediction-header">
+                                <i class="fas fa-calendar-alt"></i>
+                                <h4>Melhor Período</h4>
+                            </div>
+                            <div class="prediction-content">
+                                <div class="prediction-value" id="melhorPeriodo">--</div>
+                                <div class="prediction-period">Para economizar</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-container">
+                        <h3>Análise de Padrões - IA</h3>
+                        <canvas id="padroesChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Metas Inteligentes</h3>
+                        <canvas id="metasChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="ai-insights-panel">
+                    <h3>Insights Personalizados da IA</h3>
+                    <div id="aiInsightsContainer" class="insights-container">
+                        <!-- Insights serão carregados dinamicamente -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IA Personalizada Section -->
+        <section id="ia" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>IA Personalizada</h1>
+                    <p>Interaja com sua assistente inteligente personalizada</p>
+                </div>
+
+                <div class="ai-interface">
+                    <div class="ai-chat-container">
+                        <div class="ai-chat-header">
+                            <div class="ai-avatar-large">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="ai-info-large">
+                                <h3>OptiLife AI</h3>
+                                <p id="aiPersonality">Assistente de Sustentabilidade</p>
+                                <div class="ai-mood">
+                                    <span class="mood-indicator" id="aiMood">😊</span>
+                                    <span id="aiMoodText">Alegre e motivado</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-chat-body">
+                            <div id="aiChatMessages" class="chat-messages">
+                                <div class="message ai-message">
+                                    <div class="message-content">
+                                        <div class="ai-typing-indicator">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="ai-quick-actions">
+                                <button class="quick-action-btn" data-action="analise">
+                                    <i class="fas fa-chart-bar"></i>
+                                    Análise do Consumo
+                                </button>
+                                <button class="quick-action-btn" data-action="dicas">
+                                    <i class="fas fa-lightbulb"></i>
+                                    Dicas Personalizadas
+                                </button>
+                                <button class="quick-action-btn" data-action="metas">
+                                    <i class="fas fa-target"></i>
+                                    Definir Metas
+                                </button>
+                                <button class="quick-action-btn" data-action="relatorio">
+                                    <i class="fas fa-file-alt"></i>
+                                    Gerar Relatório
+                                </button>
+                            </div>
+                            
+                            <div class="ai-input-container">
+                                <input type="text" id="aiChatInput" placeholder="Digite sua pergunta ou comando...">
+                                <button id="aiSendMessage" class="ai-send-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                                <button id="aiVoiceInput" class="ai-voice-btn">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ai-sidebar">
+                        <div class="ai-personality-panel">
+                            <h4>Personalidade da IA</h4>
+                            <div class="personality-sliders">
+                                <div class="slider-group">
+                                    <label>Formalidade</label>
+                                    <input type="range" id="formalidadeSlider" min="0" max="100" value="50">
+                                    <span id="formalidadeValue">50%</span>
+                                </div>
+                                <div class="slider-group">
+                                    <label>Detalhamento</label>
+                                    <input type="range" id="detalhamentoSlider" min="0" max="100" value="70">
+                                    <span id="detalhamentoValue">70%</span>
+                                </div>
+                                <div class="slider-group">
+                                    <label>Motivação</label>
+                                    <input type="range" id="motivacaoSlider" min="0" max="100" value="80">
+                                    <span id="motivacaoValue">80%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ai-learning-panel">
+                            <h4>Aprendizado da IA</h4>
+                            <div class="learning-stats">
+                                <div class="learning-stat">
+                                    <span class="stat-label">Interações</span>
+                                    <span class="stat-value" id="interacoesCount">0</span>
+                                </div>
+                                <div class="learning-stat">
+                                    <span class="stat-label">Precisão</span>
+                                    <span class="stat-value" id="precisaoIA">95%</span>
+                                </div>
+                                <div class="learning-stat">
+                                    <span class="stat-label">Tempo de Resposta</span>
+                                    <span class="stat-value" id="tempoResposta">0.3s</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ai-suggestions-panel">
+                            <h4>Sugestões Inteligentes</h4>
+                            <div id="aiSuggestions" class="suggestions-list">
+                                <!-- Sugestões serão carregadas dinamicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consumo Section -->
+        <section id="consumo" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Gerenciar Consumo</h1>
+                    <p>Adicione e acompanhe seus dados de consumo com análise da IA</p>
+                </div>
+
+                <div class="consumo-grid">
+                    <div class="add-reading-panel">
+                        <h3>Adicionar Leitura</h3>
+                        <form id="addReadingForm" class="reading-form">
+                            <div class="form-group">
+                                <label for="tipoConsumo">Tipo de Consumo</label>
+                                <select id="tipoConsumo" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="energia">Energia (kWh)</option>
+                                    <option value="agua">Água (Litros)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="valorConsumo">Valor do Consumo</label>
+                                <input type="number" id="valorConsumo" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="custoConsumo">Custo (R$)</label>
+                                <input type="number" id="custoConsumo" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label for="dataLeitura">Data da Leitura</label>
+                                <input type="date" id="dataLeitura" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="observacoes">Observações</label>
+                                <textarea id="observacoes" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Adicionar Leitura
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="recent-readings-panel">
+                        <h3>Leituras Recentes</h3>
+                        <div id="recentReadings" class="readings-list">
+                            <!-- Leituras serão carregadas via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dicas Section -->
+        <section id="dicas" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Dicas Personalizadas</h1>
+                    <p>Dicas inteligentes baseadas no seu perfil e histórico</p>
+                </div>
+
+                <div class="tips-filters">
+                    <button class="filter-btn active" data-filter="all">Todas</button>
+                    <button class="filter-btn" data-filter="energia">Energia</button>
+                    <button class="filter-btn" data-filter="agua">Água</button>
+                    <button class="filter-btn" data-filter="sustentabilidade">Sustentabilidade</button>
+                    <button class="filter-btn" data-filter="personalizada">Personalizadas</button>
+                </div>
+
+                <div id="tipsGrid" class="tips-grid">
+                    <!-- Dicas serão carregadas via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Relatórios Section -->
+        <section id="relatorios" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Relatórios Inteligentes</h1>
+                    <p>Relatórios gerados pela IA com insights personalizados</p>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="generate-report-panel">
+                        <h3>Gerar Novo Relatório</h3>
+                        <form id="generateReportForm" class="report-form">
+                            <div class="form-group">
+                                <label for="tipoRelatorio">Tipo de Relatório</label>
+                                <select id="tipoRelatorio" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="consumo_mensal">Consumo Mensal</option>
+                                    <option value="economia_anual">Economia Anual</option>
+                                    <option value="comparativo">Comparativo</option>
+                                    <option value="sustentabilidade">Sustentabilidade</option>
+                                    <option value="ia_analise">Análise da IA</option>
+                                    <option value="predicoes">Previsões</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="periodoInicio">Data Início</label>
+                                <input type="date" id="periodoInicio" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="periodoFim">Data Fim</label>
+                                <input type="date" id="periodoFim" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-file-pdf"></i> Gerar Relatório
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="reports-history-panel">
+                        <h3>Relatórios Anteriores</h3>
+                        <div id="reportsHistory" class="reports-list">
+                            <!-- Relatórios serão carregados via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Perfil Section -->
+        <section id="perfil" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Perfil e Personalização</h1>
+                    <p>Configure sua experiência personalizada</p>
+                </div>
+
+                <div class="profile-grid">
+                    <div class="profile-info-panel">
+                        <h3>Informações do Perfil</h3>
+                        <form id="profileForm" class="profile-form">
+                            <div class="form-group">
+                                <label for="userNameInput">Nome</label>
+                                <input type="text" id="userNameInput" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userEmail">Email</label>
+                                <input type="email" id="userEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userLocation">Localização</label>
+                                <input type="text" id="userLocation">
+                            </div>
+                            <div class="form-group">
+                                <label for="userFamilySize">Tamanho da Família</label>
+                                <input type="number" id="userFamilySize" min="1" max="10">
+                            </div>
+                            <div class="form-group">
+                                <label for="userHomeType">Tipo de Residência</label>
+                                <select id="userHomeType">
+                                    <option value="casa">Casa</option>
+                                    <option value="apartamento">Apartamento</option>
+                                    <option value="studio">Studio</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Salvar Perfil
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="ai-preferences-panel">
+                        <h3>Preferências da IA</h3>
+                        <div class="preferences-form">
+                            <div class="preference-group">
+                                <label>Frequência de Notificações</label>
+                                <select id="notificationFrequency">
+                                    <option value="daily">Diária</option>
+                                    <option value="weekly">Semanal</option>
+                                    <option value="monthly">Mensal</option>
+                                </select>
+                            </div>
+                            <div class="preference-group">
+                                <label>Nível de Detalhamento</label>
+                                <select id="detailLevel">
+                                    <option value="basic">Básico</option>
+                                    <option value="intermediate">Intermediário</option>
+                                    <option value="advanced">Avançado</option>
+                                </select>
+                            </div>
+                            <div class="preference-group">
+                                <label>Foco Principal</label>
+                                <select id="mainFocus">
+                                    <option value="economia">Economia</option>
+                                    <option value="sustentabilidade">Sustentabilidade</option>
+                                    <option value="ambos">Ambos</option>
+                                </select>
+                            </div>
+                            <button id="savePreferences" class="btn btn-secondary">
+                                <i class="fas fa-cog"></i> Salvar Preferências
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- AI Assistant Floating -->
+    <div id="aiAssistant" class="ai-assistant">
+        <div class="ai-assistant-header">
+            <div class="ai-assistant-title">
+                <i class="fas fa-brain"></i>
+                <span>OptiLife AI</span>
+            </div>
+            <button id="aiAssistantToggle" class="ai-assistant-toggle">
+                <i class="fas fa-minus"></i>
+            </button>
+        </div>
+        <div class="ai-assistant-body">
+            <div id="aiAssistantMessages" class="assistant-messages">
+                <div class="message ai-message">
+                    <div class="message-content">
+                        Olá! Sou sua IA personalizada. Como posso ajudar você hoje?
+                    </div>
+                </div>
+            </div>
+            <div class="ai-assistant-input">
+                <input type="text" id="aiAssistantInput" placeholder="Digite sua pergunta...">
+                <button id="aiAssistantSend" class="assistant-send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Trigger Button -->
+    <button id="aiAssistantTrigger" class="ai-assistant-trigger">
+        <i class="fas fa-brain"></i>
+    </button>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-brain"></i>
+            <p>IA processando...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/ia.js"></script>
+</body>
+</html>
+
+

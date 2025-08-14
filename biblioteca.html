@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agente IA - Economia de Energia e Água</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>EcoIA</span>
+            </div>
+            <nav class="nav">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#consumo" class="nav-link" data-section="consumo">
+                    <i class="fas fa-bolt"></i> Consumo
+                </a>
+                <a href="#dicas" class="nav-link" data-section="dicas">
+                    <i class="fas fa-lightbulb"></i> Dicas
+                </a>
+                <a href="#relatorios" class="nav-link" data-section="relatorios">
+                    <i class="fas fa-file-alt"></i> Relatórios
+                </a>
+                <a href="#ods" class="nav-link" data-section="ods">
+                    <i class="fas fa-globe"></i> ODS 12
+                </a>
+            </nav>
+            <div class="user-menu">
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count" id="notificationCount">0</span>
+                </div>
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Dashboard de Economia</h1>
+                    <p>Acompanhe seu consumo e economia em tempo real</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card energy">
+                        <div class="stat-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Energia</h3>
+                            <div class="stat-value" id="energiaAtual">0 kWh</div>
+                            <div class="stat-change" id="energiaVariacao">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card water">
+                        <div class="stat-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Água</h3>
+                            <div class="stat-value" id="aguaAtual">0 L</div>
+                            <div class="stat-change" id="aguaVariacao">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card savings">
+                        <div class="stat-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Economia</h3>
+                            <div class="stat-value" id="economiaTotal">R$ 0</div>
+                            <div class="stat-change positive">+15%</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card co2">
+                        <div class="stat-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>CO2 Evitado</h3>
+                            <div class="stat-value" id="co2Evitado">0 kg</div>
+                            <div class="stat-change positive">-8%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-container">
+                        <h3>Consumo dos Últimos 30 Dias</h3>
+                        <canvas id="consumoChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Metas do Mês</h3>
+                        <canvas id="metasChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Insights and Tips -->
+                <div class="insights-row">
+                    <div class="insights-panel">
+                        <h3>Insights Personalizados</h3>
+                        <div id="insightsContainer">
+                            <div class="insight-item">
+                                <i class="fas fa-chart-line"></i>
+                                <div>
+                                    <h4>Tendência de Consumo</h4>
+                                    <p>Seu consumo de energia reduziu 12% este mês. Continue assim!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tips-panel">
+                        <h3>Dicas Personalizadas</h3>
+                        <div id="tipsContainer">
+                            <div class="tip-item">
+                                <i class="fas fa-lightbulb"></i>
+                                <div>
+                                    <h4>Dica do Dia</h4>
+                                    <p>Desligue aparelhos em standby para economizar até 12% na conta de energia.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consumo Section -->
+        <section id="consumo" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Gerenciar Consumo</h1>
+                    <p>Adicione e acompanhe seus dados de consumo</p>
+                </div>
+
+                <div class="consumo-grid">
+                    <div class="add-reading-panel">
+                        <h3>Adicionar Leitura</h3>
+                        <form id="addReadingForm" class="reading-form">
+                            <div class="form-group">
+                                <label for="tipoConsumo">Tipo de Consumo</label>
+                                <select id="tipoConsumo" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="energia">Energia (kWh)</option>
+                                    <option value="agua">Água (Litros)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="valorConsumo">Valor do Consumo</label>
+                                <input type="number" id="valorConsumo" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="custoConsumo">Custo (R$)</label>
+                                <input type="number" id="custoConsumo" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label for="dataLeitura">Data da Leitura</label>
+                                <input type="date" id="dataLeitura" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="observacoes">Observações</label>
+                                <textarea id="observacoes" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Adicionar Leitura
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="recent-readings-panel">
+                        <h3>Leituras Recentes</h3>
+                        <div id="recentReadings" class="readings-list">
+                            <!-- Leituras serão carregadas via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dicas Section -->
+        <section id="dicas" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Dicas de Economia</h1>
+                    <p>Aprenda como economizar energia e água</p>
+                </div>
+
+                <div class="tips-filters">
+                    <button class="filter-btn active" data-filter="all">Todas</button>
+                    <button class="filter-btn" data-filter="energia">Energia</button>
+                    <button class="filter-btn" data-filter="agua">Água</button>
+                    <button class="filter-btn" data-filter="sustentabilidade">Sustentabilidade</button>
+                </div>
+
+                <div id="tipsGrid" class="tips-grid">
+                    <!-- Dicas serão carregadas via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Relatórios Section -->
+        <section id="relatorios" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Relatórios</h1>
+                    <p>Gere relatórios detalhados do seu consumo</p>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="generate-report-panel">
+                        <h3>Gerar Novo Relatório</h3>
+                        <form id="generateReportForm" class="report-form">
+                            <div class="form-group">
+                                <label for="tipoRelatorio">Tipo de Relatório</label>
+                                <select id="tipoRelatorio" required>
+                                    <option value="">Selecione...</option>
+                                    <option value="consumo_mensal">Consumo Mensal</option>
+                                    <option value="economia_anual">Economia Anual</option>
+                                    <option value="comparativo">Comparativo</option>
+                                    <option value="sustentabilidade">Sustentabilidade</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="periodoInicio">Data Início</label>
+                                <input type="date" id="periodoInicio" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="periodoFim">Data Fim</label>
+                                <input type="date" id="periodoFim" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-file-pdf"></i> Gerar Relatório
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="reports-history-panel">
+                        <h3>Relatórios Anteriores</h3>
+                        <div id="reportsHistory" class="reports-list">
+                            <!-- Relatórios serão carregados via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ODS Section -->
+        <section id="ods" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>ODS 12 - Consumo Responsável</h1>
+                    <p>Contribua para um futuro sustentável</p>
+                </div>
+
+                <div class="ods-content">
+                    <div class="ods-info">
+                        <div class="ods-card">
+                            <div class="ods-icon">
+                                <i class="fas fa-recycle"></i>
+                            </div>
+                            <h3>Consumo e Produção Responsáveis</h3>
+                            <p>O ODS 12 visa assegurar padrões de produção e consumo sustentáveis. Suas ações de economia contribuem diretamente para este objetivo global.</p>
+                        </div>
+
+                        <div class="ods-stats">
+                            <h4>Sua Contribuição</h4>
+                            <div class="contribution-item">
+                                <span>Energia economizada este mês:</span>
+                                <strong id="energiaEconomizada">0 kWh</strong>
+                            </div>
+                            <div class="contribution-item">
+                                <span>Água economizada este mês:</span>
+                                <strong id="aguaEconomizada">0 L</strong>
+                            </div>
+                            <div class="contribution-item">
+                                <span>CO2 evitado:</span>
+                                <strong id="co2EvitadoODS">0 kg</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ods-actions">
+                        <h4>Ações Sustentáveis</h4>
+                        <div class="actions-grid">
+                            <div class="action-card">
+                                <i class="fas fa-lightbulb"></i>
+                                <h5>Energia Limpa</h5>
+                                <p>Use lâmpadas LED e aproveite a luz natural</p>
+                            </div>
+                            <div class="action-card">
+                                <i class="fas fa-tint"></i>
+                                <h5>Água Consciente</h5>
+                                <p>Feche torneiras e tome banhos mais curtos</p>
+                            </div>
+                            <div class="action-card">
+                                <i class="fas fa-recycle"></i>
+                                <h5>Reutilização</h5>
+                                <p>Reutilize água da chuva e recicle materiais</p>
+                            </div>
+                            <div class="action-card">
+                                <i class="fas fa-leaf"></i>
+                                <h5>Vida Sustentável</h5>
+                                <p>Adote hábitos que preservem o meio ambiente</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chatbot -->
+    <div id="chatbot" class="chatbot">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="fas fa-robot"></i>
+                <span>Assistente EcoIA</span>
+            </div>
+            <button id="chatbotToggle" class="chatbot-toggle">
+                <i class="fas fa-minus"></i>
+            </button>
+        </div>
+        <div class="chatbot-body">
+            <div id="chatMessages" class="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        Olá! Sou seu assistente de economia de energia e água. Como posso ajudar você hoje?
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Digite sua pergunta...">
+                <button id="sendMessage" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Trigger -->
+    <button id="chatbotTrigger" class="chatbot-trigger">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Carregando...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="charts.js"></script>
+    <script src="advanced-charts.js"></script>
+    <script src="ai-insights.js"></script>
+    <script src="chatbot.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+<!-- 
+/**
+ * Módulo do Chatbot
+ */
+
+class Chatbot {
+    constructor() {
+        this.isOpen = false;
+        this.currentSessionId = null;
+        this.messageHistory = [];
+        this.isTyping = false;
+        
+        this.initializeElements();
+        this.bindEvents();
+        this.loadWelcomeMessage();
+    }
+    
+    /**
+     * Inicializar elementos do DOM
+     */
+    initializeElements() {
+        this.chatbot = document.getElementById('chatbot');
+        this.chatbotTrigger = document.getElementById('chatbotTrigger');
+        this.chatbotToggle = document.getElementById('chatbotToggle');
+        this.chatMessages = document.getElementById('chatMessages');
+        this.chatInput = document.getElementById('chatInput');
+        this.sendButton = document.getElementById('sendMessage');
+    }
+    
+    /**
+     * Vincular eventos
+     */
+    bindEvents() {
+        // Abrir/fechar chatbot
+        this.chatbotTrigger.addEventListener('click', () => this.toggle());
+        this.chatbotToggle.addEventListener('click', () => this.toggle());
+        
+        // Enviar mensagem
+        this.sendButton.addEventListener('click', () => this.sendMessage());
+        this.chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                this.sendMessage();
+            }
+        });
+        
+        // Auto-resize do input
+        this.chatInput.addEventListener('input', () => this.autoResizeInput());
+    }
+    
+    /**
+     * Alternar visibilidade do chatbot
+     */
+    toggle() {
+        this.isOpen = !this.isOpen;
+        
+        if (this.isOpen) {
+            this.open();
+        } else {
+            this.close();
+        }
+    }
+    
+    /**
+     * Abrir chatbot
+     */
+    open() {
+        this.isOpen = true;
+        this.chatbot.classList.add('active');
+        this.chatbotTrigger.style.display = 'none';
+        this.chatInput.focus();
+        
+        // Gerar nova sessão se necessário
+        if (!this.currentSessionId) {
+            this.currentSessionId = UTILS.generateId();
+        }
+        
+        APP_STATE.chatbotOpen = true;
+        eventBus.emit('chatbot-opened');
+    }
+    
+    /**
+     * Fechar chatbot
+     */
+    close() {
+        this.isOpen = false;
+        this.chatbot.classList.remove('active');
+        this.chatbotTrigger.style.display = 'flex';
+        
+        APP_STATE.chatbotOpen = false;
+        eventBus.emit('chatbot-closed');
+    }
+    
+    /**
+     * Carregar mensagem de boas-vindas
+     */
+    loadWelcomeMessage() {
+        const welcomeMessages = [
+            'Olá! Sou seu assistente de economia de energia e água. Como posso ajudar você hoje?',
+            'Oi! Estou aqui para ajudar você a economizar energia e água. Que dúvida você tem?',
+            'Bem-vindo! Sou especialista em economia doméstica e sustentabilidade. Em que posso ajudar?'
+        ];
+        
+        const randomMessage = welcomeMessages[Math.floor(Math.random() * welcomeMessages.length)];
+        this.addMessage(randomMessage, 'bot');
+    }
+    
+    /**
+     * Enviar mensagem
+     */
+    async sendMessage() {
+        const message = this.chatInput.value.trim();
+        
+        if (!message || this.isTyping) {
+            return;
+        }
+        
+        // Validar tamanho da mensagem
+        if (message.length > CONFIG.CHATBOT.MAX_MESSAGE_LENGTH) {
+            this.showError('Mensagem muito longa. Limite de ' + CONFIG.CHATBOT.MAX_MESSAGE_LENGTH + ' caracteres.');
+            return;
+        }
+        
+        // Adicionar mensagem do usuário
+        this.addMessage(message, 'user');
+        this.chatInput.value = '';
+        this.autoResizeInput();
+        
+        // Mostrar indicador de digitação
+        this.showTypingIndicator();
+        
+        try {
+            // Enviar para API
+            const response = await APIService.sendChatMessage(message, this.currentSessionId);
+            
+            if (response) {
+                // Atualizar sessão se necessário
+                if (response.sessao_id) {
+                    this.currentSessionId = response.sessao_id;
+                }
+                
+                // Adicionar resposta do bot
+                setTimeout(() => {
+                    this.hideTypingIndicator();
+                    this.addMessage(response.resposta, 'bot');
+                    
+                    // Salvar no histórico
+                    this.messageHistory.push({
+                        user: message,
+                        bot: response.resposta,
+                        timestamp: new Date(),
+                        categoria: response.categoria
+                    });
+                    
+                }, CONFIG.CHATBOT.TYPING_DELAY);
+            } else {
+                this.hideTypingIndicator();
+                this.showError('Desculpe, não consegui processar sua mensagem. Tente novamente.');
+            }
+            
+        } catch (error) {
+            this.hideTypingIndicator();
+            this.showError('Erro ao enviar mensagem. Verifique sua conexão.');
+            console.error('Chatbot Error:', error);
+        }
+    }
+    
+    /**
+     * Adicionar mensagem ao chat
+     */
+    addMessage(content, type) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${type}-message`;
+        
+        const messageContent = document.createElement('div');
+        messageContent.className = 'message-content';
+        messageContent.textContent = content;
+        
+        messageDiv.appendChild(messageContent);
+        this.chatMessages.appendChild(messageDiv);
+        
+        // Scroll para baixo
+        this.scrollToBottom();
+        
+        // Animar entrada da mensagem
+        messageDiv.style.opacity = '0';
+        messageDiv.style.transform = 'translateY(10px)';
+        
+        requestAnimationFrame(() => {
+            messageDiv.style.transition = 'all 0.3s ease';
+            messageDiv.style.opacity = '1';
+            messageDiv.style.transform = 'translateY(0)';
+        });
+    }
+    
+    /**
+     * Mostrar indicador de digitação
+     */
+    showTypingIndicator() {
+        this.isTyping = true;
+        
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'message bot-message typing-indicator';
+        typingDiv.id = 'typingIndicator';
+        
+        const typingContent = document.createElement('div');
+        typingContent.className = 'message-content';
+        typingContent.innerHTML = `
+            <div class="typing-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        `;
+        
+        typingDiv.appendChild(typingContent);
+        this.chatMessages.appendChild(typingDiv);
+        
+        // Adicionar estilos para os pontos de digitação
+        if (!document.querySelector('#typing-styles')) {
+            const styles = document.createElement('style');
+            styles.id = 'typing-styles';
+            styles.textContent = `
+                .typing-dots {
+                    display: flex;
+                    gap: 4px;
+                    align-items: center;
+                }
+                .typing-dots span {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    background: #999;
+                    animation: typingDot 1.4s infinite ease-in-out;
+                }
+                .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+                .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+                .typing-dots span:nth-child(3) { animation-delay: 0s; }
+                @keyframes typingDot {
+                    0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+                    40% { transform: scale(1); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(styles);
+        }
+        
+        this.scrollToBottom();
+    }
+    
+    /**
+     * Esconder indicador de digitação
+     */
+    hideTypingIndicator() {
+        this.isTyping = false;
+        const typingIndicator = document.getElementById('typingIndicator');
+        if (typingIndicator) {
+            typingIndicator.remove();
+        }
+    }
+    
+    /**
+     * Mostrar erro
+     */
+    showError(message) {
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'message bot-message error-message';
+        
+        const errorContent = document.createElement('div');
+        errorContent.className = 'message-content';
+        errorContent.innerHTML = `
+            <i class="fas fa-exclamation-triangle" style="color: #f44336; margin-right: 8px;"></i>
+            ${message}
+        `;
+        
+        errorDiv.appendChild(errorContent);
+        this.chatMessages.appendChild(errorDiv);
+        
+        this.scrollToBottom();
+        
+        // Remover mensagem de erro após 5 segundos
+        setTimeout(() => {
+            if (errorDiv.parentNode) {
+                errorDiv.remove();
+            }
+        }, 5000);
+    }
+    
+    /**
+     * Auto-redimensionar input
+     */
+    autoResizeInput() {
+        this.chatInput.style.height = 'auto';
+        this.chatInput.style.height = Math.min(this.chatInput.scrollHeight, 100) + 'px';
+    }
+    
+    /**
+     * Scroll para baixo
+     */
+    scrollToBottom() {
+        requestAnimationFrame(() => {
+            this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
+        });
+    }
+    
+    /**
+     * Limpar chat
+     */
+    clearChat() {
+        this.chatMessages.innerHTML = '';
+        this.messageHistory = [];
+        this.currentSessionId = null;
+        this.loadWelcomeMessage();
+    }
+    
+    /**
+     * Carregar histórico de conversas
+     */
+    async loadHistory() {
+        try {
+            const history = await APIService.getChatHistory(CONFIG.CURRENT_USER_ID);
+            
+            if (history && history.length > 0) {
+                // Limpar chat atual
+                this.chatMessages.innerHTML = '';
+                
+                // Carregar últimas 10 mensagens
+                const recentHistory = history.slice(-10);
+                
+                recentHistory.forEach(item => {
+                    this.addMessage(item.pergunta, 'user');
+                    this.addMessage(item.resposta, 'bot');
+                });
+                
+                this.messageHistory = recentHistory;
+            }
+        } catch (error) {
+            console.error('Error loading chat history:', error);
+        }
+    }
+    
+    /**
+     * Sugerir perguntas frequentes
+     */
+    showSuggestedQuestions() {
+        const suggestions = [
+            'Como posso economizar energia?',
+            'Dicas para reduzir o consumo de água',
+            'O que é o ODS 12?',
+            'Como calcular minha economia mensal?',
+            'Quais aparelhos consomem mais energia?'
+        ];
+        
+        const suggestionsDiv = document.createElement('div');
+        suggestionsDiv.className = 'message bot-message suggestions';
+        
+        const suggestionsContent = document.createElement('div');
+        suggestionsContent.className = 'message-content';
+        suggestionsContent.innerHTML = `
+            <p>Aqui estão algumas perguntas que posso ajudar:</p>
+            <div class="suggestion-buttons">
+                ${suggestions.map(suggestion => 
+                    `<button class="suggestion-btn" data-question="${suggestion}">${suggestion}</button>`
+                ).join('')}
+            </div>
+        `;
+        
+        suggestionsDiv.appendChild(suggestionsContent);
+        this.chatMessages.appendChild(suggestionsDiv);
+        
+        // Adicionar estilos para sugestões
+        if (!document.querySelector('#suggestions-styles')) {
+            const styles = document.createElement('style');
+            styles.id = 'suggestions-styles';
+            styles.textContent = `
+                .suggestion-buttons {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                    margin-top: 10px;
+                }
+                .suggestion-btn {
+                    background: rgba(76, 175, 80, 0.1);
+                    border: 1px solid rgba(76, 175, 80, 0.3);
+                    border-radius: 20px;
+                    padding: 8px 12px;
+                    font-size: 0.9rem;
+                    color: #4CAF50;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    text-align: left;
+                }
+                .suggestion-btn:hover {
+                    background: rgba(76, 175, 80, 0.2);
+                    border-color: #4CAF50;
+                }
+            `;
+            document.head.appendChild(styles);
+        }
+        
+        // Adicionar eventos aos botões de sugestão
+        suggestionsDiv.querySelectorAll('.suggestion-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const question = btn.dataset.question;
+                this.chatInput.value = question;
+                this.sendMessage();
+                suggestionsDiv.remove();
+            });
+        });
+        
+        this.scrollToBottom();
+    }
+    
+    /**
+     * Exportar histórico de chat
+     */
+    exportHistory() {
+        if (this.messageHistory.length === 0) {
+            UTILS.showToast('Nenhuma conversa para exportar', 'info');
+            return;
+        }
+        
+        const exportData = {
+            timestamp: new Date().toISOString(),
+            session_id: this.currentSessionId,
+            messages: this.messageHistory
+        };
+        
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], {
+            type: 'application/json'
+        });
+        
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `chat-history-${new Date().toISOString().split('T')[0]}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        UTILS.showToast('Histórico exportado com sucesso!', 'success');
+    }
+}
+
+/**
+ * Comandos especiais do chatbot
+ */
+class ChatbotCommands {
+    static commands = {
+        '/help': 'Mostrar comandos disponíveis',
+        '/clear': 'Limpar conversa',
+        '/history': 'Carregar histórico',
+        '/suggestions': 'Mostrar sugestões de perguntas',
+        '/export': 'Exportar histórico da conversa'
+    };
+    
+    static process(message, chatbot) {
+        const command = message.toLowerCase().trim();
+        
+        switch (command) {
+            case '/help':
+                return this.showHelp();
+                
+            case '/clear':
+                chatbot.clearChat();
+                return 'Conversa limpa! Como posso ajudar você?';
+                
+            case '/history':
+                chatbot.loadHistory();
+                return 'Carregando histórico de conversas...';
+                
+            case '/suggestions':
+                chatbot.showSuggestedQuestions();
+                return null; // Não retorna mensagem, mostra sugestões
+                
+            case '/export':
+                chatbot.exportHistory();
+                return 'Exportando histórico da conversa...';
+                
+            default:
+                return null; // Não é um comando
+        }
+    }
+    
+    static showHelp() {
+        let helpText = 'Comandos disponíveis:\n\n';
+        Object.entries(this.commands).forEach(([cmd, desc]) => {
+            helpText += `${cmd} - ${desc}\n`;
+        });
+        return helpText;
+    }
+    
+    static isCommand(message) {
+        return message.startsWith('/');
+    }
+}
+
+// Instância global do chatbot
+let chatbot;
+
+// Inicializar chatbot quando DOM estiver pronto
+document.addEventListener('DOMContentLoaded', () => {
+    chatbot = new Chatbot();
+});
+
+// Exportar para uso global
+window.Chatbot = Chatbot;
+window.ChatbotCommands = ChatbotCommands;
+ -->
+
+<style>
+    
+
+/* Reset e Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+.logo i {
+    margin-right: 0.5rem;
+    font-size: 2rem;
+}
+
+.nav {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #666;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #4CAF50;
+    background: rgba(76, 175, 80, 0.1);
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.notifications {
+    position: relative;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.notifications:hover {
+    background: rgba(76, 175, 80, 0.1);
+}
+
+.notification-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff4444;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.user-avatar:hover {
+    transform: scale(1.1);
+}
+
+/* Main Content */
+.main {
+    margin-top: 80px;
+    padding: 2rem 0;
+}
+
+.section {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: white;
+}
+
+.section-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.section-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #4CAF50, #45a049);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card.energy::before {
+    background: linear-gradient(90deg, #FFB74D, #FF9800);
+}
+
+.stat-card.water::before {
+    background: linear-gradient(90deg, #42A5F5, #2196F3);
+}
+
+.stat-card.savings::before {
+    background: linear-gradient(90deg, #66BB6A, #4CAF50);
+}
+
+.stat-card.co2::before {
+    background: linear-gradient(90deg, #26A69A, #009688);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.energy .stat-icon {
+    background: linear-gradient(135deg, #FFB74D, #FF9800);
+}
+
+.water .stat-icon {
+    background: linear-gradient(135deg, #42A5F5, #2196F3);
+}
+
+.savings .stat-icon {
+    background: linear-gradient(135deg, #66BB6A, #4CAF50);
+}
+
+.co2 .stat-icon {
+    background: linear-gradient(135deg, #26A69A, #009688);
+}
+
+.stat-content h3 {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 0.25rem;
+}
+
+.stat-change {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.stat-change.positive {
+    color: #4CAF50;
+}
+
+.stat-change.negative {
+    color: #f44336;
+}
+
+/* Charts */
+.charts-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.chart-container {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.chart-container h3 {
+    margin-bottom: 1.5rem;
+    color: #333;
+    font-size: 1.2rem;
+}
+
+/* Insights and Tips */
+.insights-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.insights-panel,
+.tips-panel {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.insights-panel h3,
+.tips-panel h3 {
+    margin-bottom: 1.5rem;
+    color: #333;
+    font-size: 1.2rem;
+}
+
+.insight-item,
+.tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.insight-item:hover,
+.tip-item:hover {
+    background: rgba(76, 175, 80, 0.05);
+}
+
+.insight-item i,
+.tip-item i {
+    color: #4CAF50;
+    font-size: 1.2rem;
+    margin-top: 0.2rem;
+}
+
+.insight-item h4,
+.tip-item h4 {
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-size: 1rem;
+}
+
+.insight-item p,
+.tip-item p {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+/* Buttons */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+/* Consumo Section */
+.consumo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.add-reading-panel,
+.recent-readings-panel {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.add-reading-panel h3,
+.recent-readings-panel h3 {
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.readings-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.reading-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+.reading-item:hover {
+    background: rgba(76, 175, 80, 0.05);
+}
+
+.reading-info h4 {
+    margin-bottom: 0.25rem;
+    color: #333;
+}
+
+.reading-info p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.reading-value {
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+/* Tips Section */
+.tips-filters {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.filter-btn {
+    padding: 0.5rem 1rem;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: white;
+    color: #4CAF50;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.tip-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.tip-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.tip-card h4 {
+    margin-bottom: 1rem;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.tip-card p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.tip-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #999;
+}
+
+.tip-category {
+    background: rgba(76, 175, 80, 0.1);
+    color: #4CAF50;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+/* Reports Section */
+.reports-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.generate-report-panel,
+.reports-history-panel {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.reports-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.report-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+.report-item:hover {
+    background: rgba(76, 175, 80, 0.05);
+}
+
+.report-info h4 {
+    margin-bottom: 0.25rem;
+    color: #333;
+}
+
+.report-info p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.report-download {
+    color: #4CAF50;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.report-download:hover {
+    text-decoration: underline;
+}
+
+/* ODS Section */
+.ods-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.ods-info,
+.ods-actions {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.ods-card {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.ods-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 2rem;
+    color: white;
+}
+
+.ods-card h3 {
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.ods-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.ods-stats h4 {
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.contribution-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.contribution-item strong {
+    color: #4CAF50;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.action-card {
+    text-align: center;
+    padding: 1.5rem;
+    border: 2px solid #f0f0f0;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.action-card:hover {
+    border-color: #4CAF50;
+    background: rgba(76, 175, 80, 0.05);
+}
+
+.action-card i {
+    font-size: 2rem;
+    color: #4CAF50;
+    margin-bottom: 1rem;
+}
+
+.action-card h5 {
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.action-card p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Chatbot */
+.chatbot {
+    position: fixed;
+    bottom: 100px;
+    right: 20px;
+    width: 350px;
+    height: 500px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    display: none;
+    flex-direction: column;
+    z-index: 1000;
+    animation: slideUp 0.3s ease;
+}
+
+.chatbot.active {
+    display: flex;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.chatbot-header {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    padding: 1rem;
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chatbot-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+.chatbot-toggle {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.chatbot-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.chatbot-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    max-height: 350px;
+}
+
+.message {
+    margin-bottom: 1rem;
+    animation: fadeInMessage 0.3s ease;
+}
+
+@keyframes fadeInMessage {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message-content {
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.bot-message .message-content {
+    background: #f0f0f0;
+    color: #333;
+    margin-right: auto;
+}
+
+.user-message .message-content {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    margin-left: auto;
+}
+
+.chat-input {
+    display: flex;
+    padding: 1rem;
+    border-top: 1px solid #f0f0f0;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 25px;
+    outline: none;
+    margin-right: 0.5rem;
+}
+
+.send-btn {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.send-btn:hover {
+    transform: scale(1.1);
+}
+
+.chatbot-trigger {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 16px rgba(76, 175, 80, 0.3);
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.chatbot-trigger:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.loading-overlay.active {
+    display: flex;
+}
+
+.loading-spinner {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.loading-spinner i {
+    font-size: 2rem;
+    color: #4CAF50;
+    margin-bottom: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .charts-row {
+        grid-template-columns: 1fr;
+    }
+
+    .insights-row {
+        grid-template-columns: 1fr;
+    }
+
+    .consumo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ods-content {
+        grid-template-columns: 1fr;
+    }
+
+    .chatbot {
+        width: calc(100vw - 40px);
+        right: 20px;
+        left: 20px;
+    }
+
+    .section-header h1 {
+        font-size: 2rem;
+    }
+
+    .section-header p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .main {
+        padding: 1rem 0;
+    }
+
+    .stat-card {
+        padding: 1.5rem;
+    }
+
+    .chart-container,
+    .insights-panel,
+    .tips-panel,
+    .add-reading-panel,
+    .recent-readings-panel,
+    .generate-report-panel,
+    .reports-history-panel,
+    .ods-info,
+    .ods-actions {
+        padding: 1.5rem;
+    }
+
+    .actions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
